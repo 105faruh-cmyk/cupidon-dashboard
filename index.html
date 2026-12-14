@@ -100,7 +100,7 @@ svg text{font-family:inherit}
 
 <div class="wrap" id="app" hidden>
   <div class="top">
-    <div><img id="lg" class="logo" src="logo-cupidon.png" alt="Купидон"><h1 id="ttl" class="sr">Купидон</h1><div class="upd" id="upd"></div></div>
+    <div><img id="lg" class="logo" src="logo-cupidon.png" alt="Купидон"><h1 id="ttl" class="sr">Купидон</h1></div>
     <div class="acts">
       <button class="btn" id="bRf" title="Загрузить свежие данные">⟳ Обновить</button>
       <button class="btn" id="bSet" title="Настройки">⚙</button>
@@ -262,7 +262,7 @@ function setP(p){ST.p=p;var r=preset(p);ST.from=r[0];ST.to=r[1];
   document.querySelectorAll('#per button').forEach(function(x){x.classList.toggle('on',x.dataset.p===p)});render()}
 
 function norm(){D.fx=D.fx||87.45;D.shops=D.shops||{};Object.keys(SHOPS).forEach(function(s){var o=D.shops[s]=D.shops[s]||{};o.days=o.days||{};o.plans=o.plans||{}})}
-function stamp(){$('upd').textContent=D.updated?'Сохранено '+new Date(D.updated).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · курс '+nf(D.fx,2)+' сом/$':'Пока нет данных — впиши цифры в таблицу внизу'}
+function stamp(){return;$('upd').textContent=D.updated?'Сохранено '+new Date(D.updated).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · курс '+nf(D.fx,2)+' сом/$':'Пока нет данных — впиши цифры в таблицу внизу'}
 
 function init(){
   norm();stamp();
