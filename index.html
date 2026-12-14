@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Купидон · Леварс — дашборд</title>
+<title>Cupidon × Levars — дашборд</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,16 @@ h1{font-size:36px;font-weight:800;margin:2px 0 0;letter-spacing:-.02em}
 .plbar{height:10px;border-radius:99px;background:var(--blue4);margin-top:10px;overflow:hidden}.plbar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
 .plrow{margin-top:14px}.plrow .t{display:flex;justify-content:space-between;font-size:13px}.plrow input{width:110px;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;text-align:right}
 h2{font-size:20px;margin:30px 0 10px}
+.tabs2{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:30px 0 0;overflow-x:auto}
+.tabs2 button{border:0;background:none;padding:12px 14px;font-size:16px;color:var(--mut);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs2 button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.tools2{margin:14px 0}.tools2 input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:260px;background:#fff}
+#ath th{cursor:pointer;user-select:none}#ath th.sorted::after{content:' ↓';color:var(--blue)}#ath th.sorted.asc::after{content:' ↑'}
+#atb td{padding:13px 12px}#atb td:first-child{max-width:340px;white-space:normal;color:var(--blue);font-weight:500;min-width:220px}
+#atb td small{display:block;color:var(--mut);font-weight:400;font-size:11px;margin-top:2px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}.pill.on{background:var(--okb);color:var(--ok)}.pill.off{background:#f1f5f9;color:var(--mut)}
+a.vid{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#eef3ff;color:var(--blue);text-decoration:none;font-size:12px}a.vid:hover{background:var(--blue);color:#fff}
+td.g{background:var(--okb)!important;color:#166534}td.y{background:#fef9c3!important;color:#854d0e}td.rd{background:var(--badb)!important;color:#991b1b}
 .tw{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:75vh}
 table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
 th{position:sticky;top:0;background:#fff;z-index:2;text-align:right;font-weight:700;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
@@ -65,6 +75,7 @@ tr.tot td{font-weight:800;background:#f8faff;border-top:2px solid var(--line);pa
 #set{background:rgba(15,23,42,.35)}
 #login form,#set .box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(15,23,42,.08)}
 #login h2,#set h2{margin:6px 0 18px;font-size:24px}
+#login form{text-align:center}#login h2{font-size:22px}.lgrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 14px}.lgrow img{width:auto;display:block}.lgrow img[alt=Cupidon]{height:70px}.lgrow img[alt=Levars]{height:42px}.lgrow span{color:#cbd5e1;font-size:20px;font-weight:300}
 #login input,#set input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:6px}
 #login button{width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:600;cursor:pointer}
 .err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
@@ -79,8 +90,8 @@ svg text{font-family:inherit}
 </head>
 <body>
 <div id="login"><form id="lf">
-  <div style="display:flex;gap:18px;align-items:center;margin-bottom:8px"><img src="logo-cupidon.png" alt="Cupidon" style="height:44px"><img src="logo-livars.png" alt="Levars" style="height:30px"></div>
-  <h2>Дашборд продаж</h2>
+  <div class="lgrow"><img src="logo-cupidon.png" alt="Cupidon"><span>×</span><img src="logo-livars.png" alt="Levars"></div>
+  <h2>Дашборд Cupidon × Levars</h2>
   <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
   <button type="submit" id="lb">Войти</button>
   <div class="err" id="le" role="alert"></div>
@@ -109,8 +120,8 @@ svg text{font-family:inherit}
   </div>
 
   <div class="shops" role="tablist" id="shops">
-    <button data-s="cupidon" class="on">Купидон</button>
-    <button data-s="livars">Леварс</button>
+    <button data-s="cupidon" class="on">Cupidon</button>
+    <button data-s="livars">Levars</button>
   </div>
 
   <div class="per" id="per">
@@ -152,10 +163,17 @@ svg text{font-family:inherit}
 
     <div class="card chart">
       <div class="lbl">Динамика по дням</div>
-      <div class="legend"><span style="--c:var(--blue4)">Оборот, сом</span><span style="--c:var(--pink)">Продажи</span><span style="--c:var(--blue)">Заявки</span></div>
+      <div class="legend"><span style="--c:var(--blue4)">Расход, $</span><span style="--c:var(--blue)">Заявки</span><span style="--c:var(--pink)">Продажи</span></div>
       <div id="ch" style="position:relative;margin-top:8px"></div>
     </div>
   </div>
+
+  <div class="tabs2" role="tablist" id="lv">
+    <button data-l="camp">Кампании</button><button data-l="ad" class="on">Объявления</button><button data-l="day">По дням</button>
+  </div>
+  <div class="tools2"><input id="q" type="search" placeholder="Поиск по названию" aria-label="Поиск"></div>
+  <div class="tw"><table><thead id="ath"></thead><tbody id="atb"></tbody></table></div>
+  <div class="note">Данные рекламы — из рекламного кабинета Meta. Заявки = начатые переписки. Кнопка ▶ открывает объявление с видео в Ads Manager (нужен доступ к кабинету).</div>
 
   <h2>Ввод данных по дням</h2>
   <div class="tw"><table><thead><tr>
@@ -170,7 +188,7 @@ svg text{font-family:inherit}
 (function(){
 'use strict';
 var OWNER='105faruh-cmyk', REPO='cupidon-dashboard', FILE='data.enc.json';
-var SHOPS={cupidon:'Купидон',livars:'Леварс'};
+var SHOPS={cupidon:'Cupidon',livars:'Levars'};
 var F=['sp','zv','ld','sl','rv','cs'];
 var D=null,PW=null,FSHA=null,DIRTY=false;
 var ST={shop:'cupidon',from:null,to:null,p:'m0'};
@@ -297,7 +315,7 @@ function render(){
   var n=$('vNp');n.textContent=som(m.np);n.className='big '+(m.np<0?'neg':m.np>0?'pos':'');
   $('vPay').textContent=m.pay==null?'—':nf(m.pay,1)+'×';
   var r=$('vRomi');r.textContent=m.romi==null?'—':nf(m.romi,1)+'×';r.className='big '+(m.romi<0?'neg':m.romi>0?'pos':'');
-  renderPlan();renderChart();renderTable();
+  renderPlan();renderChart();renderTable();renderAds();
 }
 
 /* план / факт за месяц конца периода */
@@ -317,11 +335,11 @@ function renderPlan(){
 function renderChart(){
   var days=[],d=ST.from;while(d<=ST.to&&days.length<400){days.push(d);d=addD(d,1)}
   var dd=D.shops[ST.shop].days,W=Math.max(days.length*28,600),H=220,pl=46,pr=40,pt=12,pb=26,cw=(W-pl-pr)/days.length;
-  var rv=days.map(function(x){return +((dd[x]||{}).rv||0)}),sl=days.map(function(x){return +((dd[x]||{}).sl||0)}),zv=days.map(function(x){return +((dd[x]||{}).zv||0)});
+  var rv=days.map(function(x){return +((dd[x]||{}).sp||0)}),sl=days.map(function(x){return +((dd[x]||{}).sl||0)}),zv=days.map(function(x){return +((dd[x]||{}).zv||0)});
   var mR=Math.max.apply(null,rv.concat([1])),mC=Math.max.apply(null,sl.concat(zv,[1]));
   var yR=function(v){return pt+(H-pt-pb)*(1-v/mR)},yC=function(v){return pt+(H-pt-pb)*(1-v/mC)};
-  var s='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Оборот, продажи и заявки по дням">';
-  for(var i=0;i<=4;i++){var gy=pt+(H-pt-pb)*i/4;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="#eef1f6"/><text x="'+(pl-6)+'" y="'+(gy+4)+'" font-size="10" fill="#94a3b8" text-anchor="end">'+nf(mR*(1-i/4)/1000,0)+'к</text><text x="'+(W-pr+6)+'" y="'+(gy+4)+'" font-size="10" fill="#94a3b8">'+nf(mC*(1-i/4),0)+'</text>'}
+  var s='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Расход, заявки и продажи по дням">';
+  for(var i=0;i<=4;i++){var gy=pt+(H-pt-pb)*i/4;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="#eef1f6"/><text x="'+(pl-6)+'" y="'+(gy+4)+'" font-size="10" fill="#94a3b8" text-anchor="end">'+'$'+nf(mR*(1-i/4),0)+'</text><text x="'+(W-pr+6)+'" y="'+(gy+4)+'" font-size="10" fill="#94a3b8">'+nf(mC*(1-i/4),0)+'</text>'}
   days.forEach(function(x,i){var bx=pl+i*cw+cw*.18,bw=cw*.64;s+='<rect x="'+bx+'" y="'+yR(rv[i])+'" width="'+bw+'" height="'+(H-pb-yR(rv[i]))+'" rx="3" fill="#c7d7fb"/>';
     if(days.length<=40||i%Math.ceil(days.length/30)===0)s+='<text x="'+(pl+i*cw+cw/2)+'" y="'+(H-8)+'" font-size="10" fill="#94a3b8" text-anchor="middle">'+x.slice(8)+'</text>'});
   var ln=function(arr,c){return '<polyline fill="none" stroke="'+c+'" stroke-width="2.2" points="'+arr.map(function(v,i){return (pl+i*cw+cw/2)+','+yC(v)}).join(' ')+'"/>'+arr.map(function(v,i){return '<circle cx="'+(pl+i*cw+cw/2)+'" cy="'+yC(v)+'" r="2.6" fill="'+c+'"/>'}).join('')};
@@ -329,9 +347,39 @@ function renderChart(){
   days.forEach(function(x,i){s+='<rect class="hv" data-i="'+i+'" x="'+(pl+i*cw)+'" y="'+pt+'" width="'+cw+'" height="'+(H-pt-pb)+'" fill="transparent"/>'});
   s+='</svg>';$('ch').innerHTML=s;
   var tip=$('tip');$('ch').querySelectorAll('.hv').forEach(function(el){
-    el.addEventListener('mousemove',function(e){var i=+el.dataset.i;tip.innerHTML='<b>'+fmtD(days[i])+'</b><br>Оборот: '+som(rv[i])+'<br>Продажи: '+sl[i]+'<br>Заявки: '+zv[i];tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'});
+    el.addEventListener('mousemove',function(e){var i=+el.dataset.i;tip.innerHTML='<b>'+fmtD(days[i])+'</b><br>Расход: '+usd(rv[i])+'<br>Продажи: '+sl[i]+'<br>Заявки: '+zv[i];tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'});
     el.addEventListener('mouseleave',function(){tip.style.display='none'})});
 }
+
+/* реклама: кампании / объявления / по дням */
+var AL={level:'ad',sort:'sp',asc:false,q:''};
+function renderAds(){
+  var shop=ST.shop,ads=(D.ads||{})[shop]||[],M=(D.meta||{})[shop]||{},act=(D.acts||{})[shop],map={},q=AL.q.toLowerCase();
+  var cln=function(s){return String(s||'').replace(/^"Трафик"\s*/,'')};
+  Object.keys(M).forEach(function(d){if(d<ST.from||d>ST.to)return;M[d].forEach(function(r){var a=ads[r[0]];if(!a)return;
+    var k=AL.level==='ad'?r[0]:AL.level==='camp'?a[2]:d;
+    var o=map[k]||(map[k]={name:AL.level==='ad'?cln(a[1]):AL.level==='camp'?cln(a[2]):d,sub:AL.level==='ad'?cln(a[2]):'',id:AL.level==='ad'?a[0]:null,st:AL.level==='ad'?a[3]:'',act:false,sp:0,im:0,rc:0,cl:0,clk:false,zv:0,vis:0,n:0});
+    o.sp+=r[1];o.im+=r[2];o.rc+=r[3];if(r[4]!=null){o.cl+=r[4];o.clk=true}o.zv+=r[5];o.vis+=r[6];o.n++;if(a[3]==='ACTIVE')o.act=true})});
+  var rows=Object.keys(map).map(function(k){var o=map[k];o.ctr=o.clk&&o.im?o.cl/o.im:null;o.cpc=o.clk&&o.cl?o.sp/o.cl:null;o.cpz=o.zv?o.sp/o.zv:null;return o})
+    .filter(function(o){return o.sp>0||o.im>0}).filter(function(o){return !q||(o.name+' '+o.sub).toLowerCase().indexOf(q)>=0});
+  var key=AL.level==='day'&&AL.sort==='sp'&&!AL.touched?'name':AL.sort;
+  rows.sort(function(a,b){var x=a[key],y=b[key];if(x==null)x=-1e9;if(y==null)y=-1e9;if(typeof x==='string')return (AL.asc?1:-1)*x.localeCompare(y);return AL.asc?x-y:y-x});
+  var cols=[['name',AL.level==='day'?'Дата':'Название']].concat(AL.level==='ad'?[['st','Статус']]:[]).concat([['sp','Расход'],['im','Показы'],['rc','Охват'],['cl','Клики'],['ctr','CTR'],['cpc','CPC'],['zv','Заявки'],['cpz','Цена заявки'],['vis','Визиты в профиль']]).concat(AL.level==='ad'?[['v','Видео']]:[]);
+  $('ath').innerHTML='<tr>'+cols.map(function(c){return '<th data-k="'+c[0]+'" class="'+(c[0]===key?'sorted'+(AL.asc?' asc':''):'')+'">'+c[1]+'</th>'}).join('')+'</tr>';
+  var cpzCls=function(v){if(v==null)return '';return v<=1.5?'g':v<=2.5?'y':'rd'};
+  var T={sp:0,im:0,rc:0,cl:0,clk:false,zv:0,vis:0};
+  var h=rows.map(function(o){['sp','im','rc','cl','zv','vis'].forEach(function(k){T[k]+=o[k]});if(o.clk)T.clk=true;
+    var nm=AL.level==='day'?fmtD(o.name)+' <small>'+WD[new Date(o.name+'T00:00:00Z').getUTCDay()]+'</small>':o.name+(o.sub?'<small>'+o.sub+'</small>':'');
+    return '<tr><td>'+nm+'</td>'+(AL.level==='ad'?'<td><span class="pill '+(o.act?'on':'off')+'">'+(o.act?'Активно':'Выключено')+'</span></td>':'')+
+      '<td>'+usd(o.sp)+'</td><td>'+nf(o.im)+'</td><td>'+nf(o.rc)+'</td><td>'+(o.clk?nf(o.cl):'—')+'</td><td>'+(o.ctr==null?'—':nf(o.ctr*100,2)+'%')+'</td><td>'+usd(o.cpc)+'</td><td>'+(o.zv||'—')+'</td><td class="'+cpzCls(o.cpz)+'">'+usd(o.cpz)+'</td><td>'+(o.vis||'—')+'</td>'+
+      (AL.level==='ad'?'<td>'+(o.id&&act?'<a class="vid" target="_blank" rel="noopener" title="Открыть объявление с видео" href="https://adsmanager.facebook.com/adsmanager/manage/ads/edit?act='+act+'&selected_ad_ids='+o.id+'">▶</a>':'')+'</td>':'')+'</tr>'}).join('');
+  if(!rows.length)h='<tr><td colspan="'+cols.length+'" style="color:var(--mut)">Нет рекламы за этот период</td></tr>';
+  else{var tc=T.clk&&T.im?T.cl/T.im:null;h+='<tr class="tot"><td>Итого</td>'+(AL.level==='ad'?'<td></td>':'')+'<td>'+usd(T.sp)+'</td><td>'+nf(T.im)+'</td><td>—</td><td>'+(T.clk?nf(T.cl):'—')+'</td><td>'+(tc==null?'—':nf(tc*100,2)+'%')+'</td><td>'+usd(T.clk&&T.cl?T.sp/T.cl:null)+'</td><td>'+nf(T.zv)+'</td><td>'+usd(T.zv?T.sp/T.zv:null)+'</td><td>'+(T.vis?nf(T.vis):'—')+'</td>'+(AL.level==='ad'?'<td></td>':'')+'</tr>'}
+  $('atb').innerHTML=h;
+  $('ath').querySelectorAll('th').forEach(function(th){th.onclick=function(){var k=th.dataset.k;if(k==='v'||k==='st')return;AL.touched=true;if(AL.sort===k)AL.asc=!AL.asc;else{AL.sort=k;AL.asc=k==='name'}renderAds()}});
+}
+document.querySelectorAll('#lv button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#lv button').forEach(function(x){x.classList.toggle('on',x===b)});AL.level=b.dataset.l;AL.touched=false;AL.sort='sp';AL.asc=false;renderAds()})});
+document.getElementById('q').addEventListener('input',function(e){AL.q=e.target.value;renderAds()});
 
 /* таблица ввода */
 function renderTable(){
