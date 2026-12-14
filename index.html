@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Купидон · Ливарс — дашборд</title>
+<title>Купидон · Леварс — дашборд</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,7 @@ tr.tot td{font-weight:800;background:#f8faff;border-top:2px solid var(--line);pa
 #set label{display:block;font-size:13px;color:var(--mut);margin-top:14px}
 #set ol{padding-left:18px;font-size:13px;line-height:1.6;color:var(--fg)}
 [hidden]{display:none!important}
+.logo{display:block;height:72px;width:auto;margin-bottom:6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media (max-width:640px){.logo{height:52px}}
 svg text{font-family:inherit}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.wrap{padding:18px 12px 40px}h1{font-size:28px}.grid{gap:10px}.w2{grid-column:1 / -1}.big{font-size:22px}.card{padding:14px}}
@@ -78,7 +79,7 @@ svg text{font-family:inherit}
 </head>
 <body>
 <div id="login"><form id="lf">
-  <div class="brand">Купидон · Ливарс</div>
+  <div style="display:flex;gap:18px;align-items:center;margin-bottom:8px"><img src="logo-cupidon.png" alt="Cupidon" style="height:44px"><img src="logo-livars.png" alt="Levars" style="height:30px"></div>
   <h2>Дашборд продаж</h2>
   <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
   <button type="submit" id="lb">Войти</button>
@@ -99,7 +100,7 @@ svg text{font-family:inherit}
 
 <div class="wrap" id="app" hidden>
   <div class="top">
-    <div><div class="brand">Цветочные магазины</div><h1 id="ttl">Купидон</h1><div class="upd" id="upd"></div></div>
+    <div><img id="lg" class="logo" src="logo-cupidon.png" alt="Купидон"><h1 id="ttl" class="sr">Купидон</h1><div class="upd" id="upd"></div></div>
     <div class="acts">
       <button class="btn" id="bRf" title="Загрузить свежие данные">⟳ Обновить</button>
       <button class="btn" id="bSet" title="Настройки">⚙</button>
@@ -109,7 +110,7 @@ svg text{font-family:inherit}
 
   <div class="shops" role="tablist" id="shops">
     <button data-s="cupidon" class="on">Купидон</button>
-    <button data-s="livars">Ливарс</button>
+    <button data-s="livars">Леварс</button>
   </div>
 
   <div class="per" id="per">
@@ -146,7 +147,7 @@ svg text{font-family:inherit}
     </div>
     <div class="card w2">
       <div class="lbl">Как пользоваться</div>
-      <div class="note" style="margin-top:10px">1. Выбери магазин и период.<br>2. Внизу в таблице впиши цифры за каждый день.<br>3. Нажми <b>💾 Сохранить</b> — увидят все, у кого есть пароль.<br>Расход — в долларах, оборот и себестоимость — в сомах.</div>
+      <div class="note" style="margin-top:10px">1. Выбери магазин и период.<br>2. Внизу в таблице впиши цифры за каждый день.<br>3. Нажми <b>💾 Сохранить</b> — увидят все, у кого есть пароль.<br>Расход и заявки — из рекламного кабинета (заявки = начатые переписки). Расход — в долларах, оборот и себестоимость — в сомах.</div>
     </div>
 
     <div class="card chart">
@@ -169,7 +170,7 @@ svg text{font-family:inherit}
 (function(){
 'use strict';
 var OWNER='105faruh-cmyk', REPO='cupidon-dashboard', FILE='data.enc.json';
-var SHOPS={cupidon:'Купидон',livars:'Ливарс'};
+var SHOPS={cupidon:'Купидон',livars:'Леварс'};
 var F=['sp','zv','ld','sl','rv','cs'];
 var D=null,PW=null,FSHA=null,DIRTY=false;
 var ST={shop:'cupidon',from:null,to:null,p:'m0'};
@@ -281,7 +282,7 @@ function metr(s){var fx=D.fx,spK=s.sp*fx;return {
   gp:s.rv-s.cs,np:s.rv-s.cs-spK,pay:dv(s.rv,spK),romi:spK?(s.rv-s.cs-spK)/spK:null,spK:spK}}
 
 function render(){
-  $('ttl').textContent=SHOPS[ST.shop];$('dFrom').value=ST.from;$('dTo').value=ST.to;
+  $('ttl').textContent=SHOPS[ST.shop];$('lg').src='logo-'+ST.shop+'.png';$('lg').alt=SHOPS[ST.shop];$('lg').style.height=ST.shop==='livars'?'52px':'';$('dFrom').value=ST.from;$('dTo').value=ST.to;
   var s=sum(ST.shop,ST.from,ST.to),m=metr(s);
   // воронка
   var st=[['Заявки',s.zv,'#93b4f8',null],['Лиды',s.ld,'#2563eb',m.c1],['Продажи',s.sl,'#e11d74',m.c2]],mx=Math.max(s.zv,s.ld,s.sl,1);
